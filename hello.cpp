@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
-#include <algorithm>
 using namespace std;
 
 struct nhanvien {
@@ -9,9 +8,7 @@ struct nhanvien {
     int ngaysinh, thangsinh, namsinh;
     float hesoluong;
 };
-bool cmpTuoi(nhanvien a, nhanvien b) {
-    return a.namsinh < b.namsinh;
-}
+
 
 int main() {
     int n;
@@ -38,35 +35,26 @@ int main() {
         cin.ignore();
     }
 
+    int minNam = ds[0].namsinh;
+    int vitri = 0;
     for (int i = 0; i < n; i++) {
-        cout << ds[i].hoten << " "
-             << ds[i].ngaysinh << "/"
-             << ds[i].thangsinh << "/"
-             << ds[i].namsinh << " "
-             << ds[i].hesoluong << endl;
-    }
-    cout << fixed << setprecision(2);
-
-    sort(ds, ds+n, cmpTuoi );
-    for (int i = 0; i < n; i++) {
-        cout << ds[i].hoten << endl;
-    }
-
-
-    long long top1 = 0;
-    long long top2 = 0;
-    for (int i = 0; i < n; i++) {
-        long long luong = 234000 * ds[i].hesoluong;
-
-        if (luong > top1) {
-            top1 = top2;
-            top1 = luong;
-        }else if (luong > top2) {
-            top2 = luong;
+        if (minNam > ds[i].namsinh) {
+            minNam = ds[i].namsinh;
+            vitri = i;
         }
+    }
+    cout << ds[vitri].hoten << ", "
+    << ds[vitri].ngaysinh  <<"/"
+    << ds[vitri].thangsinh << "/"
+    << ds[vitri].namsinh << endl;
+
+    cout << "***"<< endl;
+    for (int i = 0; i < n; i++) {
+        long long luong = 2340000 * ds[i].hesoluong;
+        cout << ds[i].hoten << ", " << luong << endl;
 
     }
-    cout << top1 << " " << top2 << endl;
+
 
 
     return 0;

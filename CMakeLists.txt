@@ -7,4 +7,5 @@ add_executable(untitled main.cpp
         hello.h
         hello3.h
         hello.cpp
+        baitap.cpp
 )
